@@ -1,0 +1,46 @@
+import os
+from openai import AzureOpenAI
+import json
+import urllib.request
+import base64
+
+endpoint = "https://ppallavi1978-8495-resource.services.ai.azure.com/"
+api_version = "2025-04-01-preview"
+deployment = "gpt-image-2"
+api_key = "2L75WNfiVC4BBiU3LihlHOza2xsDEcZRga1vBHUfNaYJeT5uwX8zJQQJ99CEACHYHv6XJ3w3AAAAACOGQcAT"
+
+client = AzureOpenAI(
+    api_version=api_version,
+    azure_endpoint=endpoint,
+    api_key=api_key,
+)
+
+print("Generating image, please wait...")
+result = client.images.generate(
+    model=deployment,
+    prompt="A high end black and white poster for a all in one shoe that has costomizable colors and patterns and soles no site and made by atharva",
+    n=1,
+    quality="high",
+)
+
+# Convert response to dictionary and inspect it
+response_dict = json.loads(result.model_dump_json())
+print("Full API Response received successfully.")
+
+# Safely check data items
+data_item = response_dict.get("data", [{}])[0]
+output_filename = "generated_image1.png"
+
+if "url" in data_item and data_item["url"]:
+    image_url = data_item["url"]
+    print(f"Downloading image from URL to '{output_filename}'...")
+    urllib.request.urlretrieve(image_url, output_filename)
+    print(f"Image successfully saved as '{output_filename}'!")
+elif "b64_json" in data_item and data_item["b64_json"]:
+    image_bytes = base64.b64decode(data_item["b64_json"])
+    with open(output_filename, "wb") as image_file:
+        image_file.write(image_bytes)
+    print(f"Image successfully saved from base64 as '{output_filename}'!")
+else:
+    print("Error: Could not find 'url' or 'b64_json' in the response data.")
+    print("Response data content:", data_item)
