@@ -4,7 +4,7 @@ import json
 import urllib.request
 import base64
 
-endpoint = "https://ppallavi1978-8495-resource.services.ai.azure.com/"
+endpoint = "https://ppallavi1978-8495-resource.services.ai.azure.com/api/projects/ppallavi1978-8495"
 api_version = "2025-04-01-preview"
 deployment = "gpt-image-2"
 api_key = "2L75WNfiVC4BBiU3LihlHOza2xsDEcZRga1vBHUfNaYJeT5uwX8zJQQJ99CEACHYHv6XJ3w3AAAAACOGQcAT"
